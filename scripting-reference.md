@@ -36,5 +36,4 @@ Scripts can call `get_user_setting(key, default)`, `set_user_setting(key, value)
 
 ## Compatibility
 
-The older function-style adapter remains for compatibility, but new code should inherit from `Behaviour`. The implementation in `veltrix_engine/scripting/script_base.py` is authoritative.
-
+The older function-style adapter remains for compatibility, but new code should inherit from `Behaviour`. Its implementation is in `veltrix_engine/scripting/behaviour/base.py`; `script_base.py` remains a compatibility export.

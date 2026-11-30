@@ -1,25 +1,40 @@
-# Veltrix Engine documentation
+# Veltrix Engine - User Documentation
 
-Veltrix Engine is a Python game engine for 2D and 3D projects. This guide is written for people who are new to both Python and game engines.
+Veltrix is a 2D/3D game editor with an integrated engine. This documentation
+is written for game creators: it explains the editor, scenes, components and
+gameplay scripting. The released application does not require a terminal for
+normal use.
 
-## Recommended order
+## Where to start
 
-1. [Getting started](getting-started.md)
-2. [Python scripting](scripting.md)
-3. [Engine API reference](engine-api-reference.md)
-4. [Scripting reference](scripting-reference.md)
-5. [Script presets](script-presets.md)
-6. [Water physics](water-physics.md), [mods](mods.md),
+- [Getting started](getting-started.md) - your first project, scene and Play mode.
+- [Editor guide](editor-guide.md) - interface, tools, shortcuts and saving.
+- [JVScript scripting manual](scripting.md) - complete guide to `.jvs` and
+  `.jvscript`, including commands, expressions and engine systems.
+- [JVScript editor setup](vscode-scripting.md) - IntelliSense, snippets and
+  schema validation in Visual Studio and VS Code.
+- [Scripting reference](scripting-reference.md) - Python API reference for
+  projects that still use Python scripts.
+- [Engine API](engine-api-reference.md) - components and engine features.
+- [Script presets](script-presets.md) - ready-made behaviours.
+- [Mods](mods.md) - create, validate, and install runtime mods.
+- [Troubleshooting](troubleshooting.md) - common problems and solutions.
 
-## Important words
+## Which scripting path should I choose?
 
-- **Engine**: updates the game, draws frames, and handles input.
-- **Scene**: a level or screen containing entities.
-- **Entity**: a game object such as a player, camera, light, or door.
-- **Component**: one capability attached to an entity.
-- **Script**: Python code attached to an entity.
-- **Frame**: one rendered image. `dt` (delta time) is seconds since the previous frame.
+Want to build a game using the engine's built-in script language? Start with
+the [JVScript scripting manual](scripting.md). JVScript uses a JSON-like format
+and supports gameplay logic, input, audio, physics, networking, scenes,
+reusable modules, events and UI.
 
-The public scripting API is implemented in `veltrix_engine/scripting/script_base.py`. Component implementations live in `veltrix_engine/`. If an old example disagrees with the source, prefer the source.
+Existing projects can continue using Python scripts. Their engine API is
+documented in the [scripting reference](scripting-reference.md).
 
-Python 3.9+ is required. See `requirements.txt` for dependency versions.
+## Basic terms
+
+- **Project** - the folder containing scenes, assets and scripts.
+- **Scene** - a saved level, menu or other game screen.
+- **Entity** - an object in a scene.
+- **Component** - a feature attached to an entity.
+- **Inspector** - the properties panel for the selected entity.
+- **Play mode** - the running game preview inside the editor.

@@ -25,7 +25,12 @@ Create/open a scene, add entities, select them in the Hierarchy, edit components
 
 ## Add a script
 
-Create or copy a .py file inside the project, add a Python Script component, and choose the script in the Inspector. New scripts should inherit from Behaviour; see [Scripting](scripting.md). Scripts normally run in Play mode.
+Use JVScript (`.jvscript`/`.jvs`) for gameplay scripts. It includes operations
+for input, entities, physics, UI, audio, networking, saving and scene control,
+and does not need Python code. Add the **JVScript** component and choose the
+asset in the Inspector. Existing `.py` scripts remain supported for project
+compatibility. See [JVScript](scripting.md) for the scripting guide. Scripts
+normally run in Play mode.
 
 ## Assets
 

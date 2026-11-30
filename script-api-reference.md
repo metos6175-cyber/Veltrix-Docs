@@ -128,7 +128,7 @@ engine = entity.scene.engine
 
 # Scene management
 engine.current_scene                                  # Currently active scene
-engine.load_scene_json("scene/NextScene.json", set_current=True)  # Load new scene
+engine.load_scene_json("scene/NextScene.Scene", set_current=True)  # Load JSON scene data
 
 # Managers
 engine.input_manager                                   # Input handling
@@ -349,6 +349,31 @@ if mesh_renderer and mesh_renderer.material:
     material.blend_mode = "alpha"                       # Normal transparency
     material.blend_mode = "additive"                    # Glow effect
     material.blend_mode = "multiply"                    # Darken effect
+
+    # Ambient occlusion texture (AO map red channel; affects ambient lighting)
+    material.set_ao_texture("textures/prop_ao.png")
+    material.set_ao_strength(0.7)                        # 0 = off, 1 = full map
+```
+
+glTF `occlusionTexture` maps backed by external image URIs and Wavefront MTL
+`map_ao` maps are loaded automatically. Materials without an AO map skip the
+shader texture sample.
+
+The glTF/GLB importer supports external, data-URI, and GLB-embedded buffers,
+interleaved attributes, sparse accessors, mesh vertex colors, and skinned meshes using
+`JOINTS_0`, `WEIGHTS_0`, inverse bind matrices, and animation channels for
+translation, rotation, and scale. Imported bone parents are resolved through
+non-joint helper nodes. External `.gltf` buffer files (commonly `.bin`) must be
+present beside the model at the URI declared in the file; missing or truncated
+buffers and out-of-range accessors are reported with the referenced buffer or
+accessor rather than being read as empty data. A static mesh without skin and
+joint attributes does not contain a rig for the engine to animate.
+
+The scene-wide AO toggle and strength are available in the Light section of
+the editor Inspector and can also be set from a script:
+
+```python
+entity.scene.set_ambient_occlusion(enabled=True, strength=0.75)
 ```
 
 ---
@@ -411,6 +436,7 @@ transform.position.x += 1.0
 
 - **Getting Started:** `docs/getting-started.md` - Learn the basics
 - **Scripting Guide:** `docs/scripting.md` - Complete scripting tutorial
+- **JVScript reusable systems:** `docs/jvscript-systems.md` - Events, modules, UI and entity operations
 - **Script Presets:** `docs/script-presets.md` - Ready-made scripts
 - **Troubleshooting:** `docs/troubleshooting.md` - Fix common problems
 

@@ -64,6 +64,22 @@ self.input.get_mouse_scroll_delta()
 
 Use “just pressed” for one-time actions and “pressed” for continuous movement.
 
+For OpenXR-enabled perspective cameras, the same input manager exposes
+headset/controller state and haptics:
+
+```python
+from veltrix_engine.input.input_manager import VRButton, VRHand
+
+if self.input.vr_running:
+    hand_pose = self.input.get_vr_controller_pose(VRHand.RIGHT)
+    if self.input.is_vr_button_just_pressed(VRHand.RIGHT, VRButton.TRIGGER):
+        self.input.trigger_vr_haptic(VRHand.RIGHT, duration=0.08)
+```
+
+Check `self.input.vr_available` before presenting VR-specific UI. The
+standalone Windows runtime needs a working OpenXR runtime and `pyopenxr`;
+without them, ordinary keyboard/mouse input remains available.
+
 ## Component families
 
 Components are located in `rendering`, `physics`, `audio`, `ui`, `resources`, `network`, and `ai`. Read the corresponding class and its docstring for constructor fields; do not guess field names from old examples. Components are registered for scene/editor serialization.
